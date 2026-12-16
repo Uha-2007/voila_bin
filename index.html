@@ -1,10 +1,160 @@
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Voila_Bin Trash</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f4fa;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5945a5;
+            margin-bottom: 25px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #5945a5;
+        }
+
+        input {
+            padding: 12px;
+            width: 70%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 5px;
+            background: #5945a5;
+            color: white;
+            cursor: pointer;
+        }
+
+        .task, .trash {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f5f3ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .delete {
+            background: #e74c3c;
+            text-decoration: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .trash {
+            background: #fff0f0;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+            padding: 15px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .task, .trash {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    
+
+<div class="container">
+
+    <h1>🗑️ Voila_Bin Trash</h1>
+
+    <!-- Add Task -->
+    <div class="box">
+        <h2>Add New Task</h2>
+        <form action="#" method="get">
+            <input type="text" placeholder="Enter your task..." required>
+            <button type="submit">Add Task</button>
+        </form>
+    </div>
+
+    <!-- Task List -->
+    <div class="box">
+        <h2>My Tasks</h2>
+
+        <div class="task">
+            <span>Complete HTML Project</span>
+            <a href="#trash" class="delete">Delete</a>
+        </div>
+
+        <div class="task">
+            <span>Learn CSS</span>
+            <a href="#trash" class="delete">Delete</a>
+        </div>
+
+        <div class="task">
+            <span>Prepare Assignment</span>
+            <a href="#trash" class="delete">Delete</a>
+        </div>
+    </div>
+
+    <!-- Trash Bin -->
+    <div class="box" id="trash">
+        <h2>🗑️ Trash Bin</h2>
+
+        <div class="trash">
+            <span>Old Project</span>
+            <span>Deleted</span>
+        </div>
+
+        <div class="trash">
+            <span>Meeting Preparation</span>
+            <span>Deleted</span>
+        </div>
+
+        <p class="empty">Deleted tasks are displayed here.</p>
+    </div>
+
+</div>
+
 </body>
 </html>
