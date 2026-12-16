@@ -1,10 +1,241 @@
-<html lang="en">
+
+<!DOCTYPE html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Voila_Bin Trash</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f3fc;
+            padding: 30px;
+            animation: fadeIn 1s ease;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5945a5;
+            margin-bottom: 30px;
+            animation: slideDown 0.8s ease;
+        }
+
+        .box {
+            background: white;
+            padding: 22px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+            animation: slideUp 0.8s ease;
+        }
+
+        h2 {
+            color: #5945a5;
+            margin-bottom: 18px;
+        }
+
+        input {
+            padding: 12px;
+            width: 75%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #5945a5;
+            box-shadow: 0 0 6px #5945a555;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            background: #5945a5;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #38277e;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px #5945a555;
+        }
+
+        .task, .trash {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 7px;
+            transition: 0.3s;
+            animation: slideUp 0.7s ease;
+        }
+
+        .task {
+            background: #f2efff;
+        }
+
+        .task:hover {
+            transform: translateX(8px);
+            background: #e6e0ff;
+        }
+
+        .delete {
+            background: #e74c3c;
+            color: white;
+            text-decoration: none;
+            padding: 8px 13px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .delete:hover {
+            background: #b92d20;
+            transform: scale(1.08);
+        }
+
+        .trash {
+            background: #fff0f0;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .trash:hover {
+            transform: translateX(8px);
+            background: #ffe2e2;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+            margin-top: 15px;
+        }
+
+        .trash-icon {
+            display: inline-block;
+            animation: shake 2s infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 90%, 100% { transform: rotate(0); }
+            93% { transform: rotate(-10deg); }
+            96% { transform: rotate(10deg); }
+        }
+
+        @media(max-width: 600px) {
+            body { padding: 15px; }
+
+            input { width: 100%; margin-bottom: 10px; }
+
+            .task, .trash {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    
+
+<div class="container">
+
+    <h1><span class="trash-icon">🗑️</span> Voila_Bin Trash</h1>
+
+    <!-- Add Task -->
+    <div class="box">
+        <h2>➕ Add New Task</h2>
+
+        <form action="#" method="get">
+            <input type="text" placeholder="Enter your task..." required>
+            <button type="submit">Add Task</button>
+        </form>
+    </div>
+
+    <!-- My Tasks -->
+    <div class="box">
+        <h2>📋 My Tasks</h2>
+
+        <div class="task">
+            <span>Complete HTML Project</span>
+            <a href="#trash" class="delete">Delete</a>
+        </div>
+
+        <div class="task">
+            <span>Learn CSS</span>
+            <a href="#trash" class="delete">Delete</a>
+        </div>
+
+        <div class="task">
+            <span>Prepare Assignment</span>
+            <a href="#trash" class="delete">Delete</a>
+        </div>
+    </div>
+
+    <!-- Trash Bin -->
+    <div class="box" id="trash">
+        <h2>🗑️ Trash Bin</h2>
+
+        <div class="trash">
+            <span>Old Project</span>
+            <span>Deleted</span>
+        </div>
+
+        <div class="trash">
+            <span>Meeting Preparation</span>
+            <span>Deleted</span>
+        </div>
+
+        <p class="empty">Deleted tasks are displayed here.</p>
+    </div>
+
+</div>
+
 </body>
 </html>
